@@ -1,0 +1,201 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-highlight: var(--highlight);
+  --color-link: var(--link);
+  --color-faint: var(--faint);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-masking-bg: var(--masking-bg);
+  --color-masking-fg: var(--masking-fg);
+  --color-masking-flash: var(--masking-flash);
+  --color-restored-line: var(--restored-line);
+  --font-sans: var(--font-pretendard), "Pretendard Variable", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-heading: var(--font-pretendard), "Pretendard Variable", sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* 기본 색상과 상태 토큰. */
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff; /* 카드 바탕을 따로 두지 않음 (기준 사이트 카드 0개) */
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #0a0a0a;
+  --primary-foreground: #ffffff;
+  --secondary: #f0f0f0; /* 기준 pill */
+  --secondary-foreground: #0a0a0a;
+  --secondary-hover: #e6e6e6; /* 기준 pill-hover */
+  --muted: #f0f0f0;
+  --muted-foreground: #6b6b6b; /* 기준 #737373은 #f0f0f0 위 4.17:1 → AA 위해 한 단계 진하게 */
+  --faint: #a3a3a3; /* 장식·비활성 표시 전용, 글자 정보에 쓰지 않음 */
+  --accent: #f0f0f0; /* shadcn accent = 중립 hover 바탕 */
+  --accent-foreground: #0a0a0a;
+  --highlight: #0c64c1; /* 유일한 강조색: 초점·링크·자리표시 */
+  --destructive: #c8102e;
+  --border: rgba(0, 0, 0, 0.08); /* #00000014 */
+  --input: #f0f0f0; /* 입력은 테두리 없이 회색 바탕 */
+  --ring: #0c64c1;
+  --link: #0c64c1;
+  --placeholder: #6b6b6b;
+  --selection: rgba(12, 100, 193, 0.18);
+  --masking-bg: #e8f1fb;
+  --masking-fg: #0a4f99;
+  --masking-flash: #d3e5f8;
+  --restored-bg: transparent;
+  --restored-fg: #0a0a0a;
+  --restored-line: #0c64c1;
+  --header-bg: rgba(255, 255, 255, 0.9);
+  --chart-1: #e5e5e5;
+  --chart-2: #737373;
+  --chart-3: #525252;
+  --chart-4: #404040;
+  --chart-5: #262626;
+  --radius: 0.875rem; /* 14px — 입력·행·본문 칸 */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0a0a0a;
+  --sidebar-primary: #0a0a0a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f0f0f0;
+  --sidebar-accent-foreground: #0a0a0a;
+  --sidebar-border: rgba(0, 0, 0, 0.08);
+  --sidebar-ring: #0c64c1;
+
+  /* 간격 단계 (실측 4·8·12·16·20·24·32·40·56·72·96·120·152) */
+  --space-page-top: 56px; /* 머리줄 아래(360). 실측 본문 시작 120 − 머리줄 64 */
+  --space-page-bottom: 96px;
+  --space-section: 40px;
+  --space-break: 72px;
+  --gutter: 20px;
+
+  /* 움직임 */
+  --dur-fast: 150ms;
+  --dur-color: 200ms;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --space-page-top: 88px; /* 머리줄 아래(1440). 실측 본문 시작 152 − 머리줄 64 */
+    --gutter: 32px;
+  }
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #0a0a0a;
+  --card-foreground: #fafafa;
+  --popover: #141414;
+  --popover-foreground: #fafafa;
+  --primary: #fafafa;
+  --primary-foreground: #0a0a0a;
+  --secondary: #1c1c1c;
+  --secondary-foreground: #fafafa;
+  --secondary-hover: #262626;
+  --muted: #1c1c1c;
+  --muted-foreground: #a1a1a1;
+  --faint: #6b6b6b;
+  --accent: #1c1c1c;
+  --accent-foreground: #fafafa;
+  --highlight: #459ffe;
+  --destructive: #ff6b7d;
+  --border: rgba(255, 255, 255, 0.09);
+  --input: #1c1c1c;
+  --ring: #459ffe;
+  --link: #6cb2ff;
+  --placeholder: #a1a1a1;
+  --selection: rgba(69, 159, 254, 0.32);
+  --masking-bg: #0d2440;
+  --masking-fg: #a3cfff;
+  --masking-flash: #153a66;
+  --restored-bg: transparent;
+  --restored-fg: #fafafa;
+  --restored-line: #459ffe;
+  --header-bg: rgba(10, 10, 10, 0.9);
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #fafafa;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #1c1c1c;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: rgba(255, 255, 255, 0.09);
+  --sidebar-ring: #459ffe;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  :is(a, button, summary, [role="button"]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--selection);
+  }
+  body {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

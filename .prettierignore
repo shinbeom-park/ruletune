@@ -1,0 +1,12 @@
+.next
+out
+build
+coverage
+playwright-report
+test-results
+blob-report
+node_modules
+pnpm-lock.yaml
+src/app/fonts
+*.woff2
+public
